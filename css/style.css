@@ -1,0 +1,751 @@
+:root {
+    /* --- The Green Reel Palette (Light Mode) --- */
+    --bg-color: #f1f8e9;
+    /* Very light green */
+    --text-color: #333;
+    --header-bg: #81c784;
+    /* Pastel Green */
+    --header-text: #fff;
+    --sidebar-bg: #fff;
+    --card-bg: #fff;
+
+    --primary-color: #66bb6a;
+    /* Soft Green */
+    --secondary-color: #e8f5e9;
+    /* Very Pale Green */
+    --accent-color: #a5d6a7;
+    /* Light Pastel Green */
+
+    --border-color: #daeace;
+    /* Soft Border */
+    --shadow-color: rgba(69, 90, 100, 0.15);
+    /* Soft shadow */
+    --modal-bg: #fff;
+    --modal-overlay: rgba(33, 33, 33, 0.8);
+
+    --font-family: 'Outfit', sans-serif;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --- Dark Mode Palette --- */
+body.dark-mode {
+    --bg-color: #1b2e28;
+    /* Dark Moss Green */
+    --text-color: #e8f5e9;
+    /* Light text */
+    --header-bg: #2e4a3d;
+    /* Darker Green Header */
+    --header-text: #a5d6a7;
+    /* Light pastel green text */
+    --sidebar-bg: #233a32;
+    /* Sidebar dark green */
+    --card-bg: #233a32;
+    /* Card dark green */
+
+    --primary-color: #a5d6a7;
+    /* Pastel Green for accents */
+    --secondary-color: #3e584d;
+    /* Muted dark green */
+    --accent-color: #81c784;
+    /* Medium pastel green */
+
+    --border-color: #4b6b5a;
+    /* Dark green border */
+    --shadow-color: rgba(0, 0, 0, 0.4);
+    --modal-bg: #233a32;
+    --modal-overlay: rgba(0, 0, 0, 0.9);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.4s ease, color 0.4s ease;
+    line-height: 1.6;
+    background-image: radial-gradient(circle at 10% 20%, rgba(95, 158, 160, 0.05) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, rgba(102, 187, 106, 0.05) 0%, transparent 20%);
+    min-height: 100vh;
+}
+
+/* --- Animations --- */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInSide {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes posterFloat {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+@keyframes checkPop {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.3);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* --- Header --- */
+.header {
+    background: var(--header-bg);
+    /* Changed from flat color to possible gradient */
+    color: var(--header-text);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 20px var(--shadow-color);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+    /* Glassmorphism */
+    animation: fadeIn 0.8s ease-out;
+}
+
+.logo h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.logo span {
+    color: var(--primary-color);
+    background: #fff;
+    padding: 0 8px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+body.dark-mode .logo span {
+    color: var(--bg-color);
+    /* Dark text on light accent */
+    background: var(--primary-color);
+}
+
+/* Theme Toggle */
+.theme-switch-input {
+    display: none;
+}
+
+.theme-switch-label {
+    cursor: pointer;
+    font-size: 1.4rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 24px;
+    background-color: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    transition: all var(--transition-normal);
+}
+
+.theme-switch-label:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+    transform: scale(1.05);
+}
+
+.moon {
+    opacity: 0;
+    position: absolute;
+    transform: translateX(20px) rotate(90deg);
+    transition: all 0.4s;
+}
+
+.sun {
+    opacity: 1;
+    transform: rotate(0);
+    transition: all 0.4s;
+}
+
+body.dark-mode .moon {
+    opacity: 1;
+    position: static;
+    transform: translateX(0) rotate(0);
+}
+
+body.dark-mode .sun {
+    opacity: 0;
+    position: absolute;
+    transform: translateX(-20px) rotate(-90deg);
+}
+
+
+/* --- Layout --- */
+.container {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 30px;
+    max-width: 1400px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+/* --- Sidebar --- */
+.sidebar {
+    background-color: var(--sidebar-bg);
+    padding: 25px;
+    border-radius: var(--radius-md);
+    box-shadow: 0 8px 30px var(--shadow-color);
+    /* Softer, spread out shadow */
+    height: fit-content;
+    position: sticky;
+    top: 100px;
+    animation: slideInSide 0.6s ease-out forwards;
+    border: 1px solid var(--border-color);
+}
+
+.sidebar h3,
+.sidebar label {
+    margin-bottom: 12px;
+    display: block;
+    font-weight: 600;
+    color: var(--primary-color);
+    font-size: 1.1rem;
+}
+
+.sidebar input[type="text"] {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-color);
+    /* Match page bg for input inside card */
+    color: var(--text-color);
+    margin-bottom: 25px;
+    font-size: 1rem;
+    transition: all var(--transition-normal);
+}
+
+.sidebar input[type="text"]:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px var(--shadow-color);
+}
+
+/* Custom Checkboxes */
+.genre-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.genre-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: transform 0.2s;
+    padding: 4px 0;
+}
+
+.genre-item:hover {
+    transform: translateX(5px);
+}
+
+.genre-item input {
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--border-color);
+    border-radius: 4px;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.2s;
+}
+
+.genre-item input:checked {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    animation: checkPop 0.3s ease;
+}
+
+.genre-item input:checked::after {
+    content: '✔';
+    position: absolute;
+    color: #fff;
+    /* Always white check on green bg */
+    font-size: 14px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+body.dark-mode .genre-item input:checked::after {
+    color: var(--bg-color);
+    /* Dark check on light green in dark mode */
+}
+
+
+/* --- Movie Grid --- */
+.movie-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    /* Slightly wider cards */
+    gap: 30px;
+}
+
+.no-results {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 50px;
+    font-size: 1.2rem;
+    color: #888;
+    background: var(--card-bg);
+    border-radius: var(--radius-md);
+    box-shadow: 0 4px 12px var(--shadow-color);
+}
+
+/* --- Movie Card --- */
+.movie-card {
+    background-color: var(--card-bg);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: 0 10px 25px -5px var(--shadow-color);
+    transition: all var(--transition-normal);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    position: relative;
+    border: 1px solid transparent;
+    animation: fadeIn 0.6s ease-out backwards;
+    /* Wait for stagger */
+}
+
+/* Staggered animation delay handled via nth-child logic in CSS or JS. 
+   Simplest is CSS for first few items. */
+.movie-card:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.movie-card:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.movie-card:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.movie-card:nth-child(4) {
+    animation-delay: 0.4s;
+}
+
+.movie-card:nth-child(5) {
+    animation-delay: 0.5s;
+}
+
+/* ... and so on */
+
+.movie-card:hover {
+    transform: translateY(-8px);
+    /* Lift up */
+    box-shadow: 0 20px 40px -10px var(--shadow-color);
+    border-color: var(--primary-color);
+}
+
+.movie-card:hover .card-poster {
+    transform: scale(1.05);
+    /* Zoom image */
+}
+
+.card-image-wrapper {
+    overflow: hidden;
+    aspect-ratio: 2/3;
+    position: relative;
+}
+
+.card-poster {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    background-color: #ddd;
+}
+
+.card-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, transparent 50%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    display: flex;
+    align-items: flex-end;
+    padding: 20px;
+}
+
+.movie-card:hover .card-overlay {
+    opacity: 1;
+}
+
+.overlay-btn {
+    background: var(--primary-color);
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+
+.card-info {
+    padding: 20px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex-grow: 1;
+    align-items: center;
+    /* Center horizontally */
+    text-align: center;
+    /* Center text */
+    justify-content: flex-start;
+}
+
+.card-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-color);
+    line-height: 1.4;
+    transition: color 0.2s;
+    display: -webkit-box;
+    /* Limit to 2 lines */
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Restored Styles */
+.movie-card:hover .card-title {
+    color: var(--primary-color);
+}
+
+.card-year {
+    font-size: 0.9rem;
+    color: var(--accent-color);
+    font-weight: 500;
+}
+
+/* --- Modal --- */
+.modal {
+    position: fixed;
+    inset: 0;
+    background-color: var(--modal-overlay);
+    backdrop-filter: blur(5px);
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+}
+
+.modal.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.modal-content {
+    background-color: var(--modal-bg);
+    border-radius: var(--radius-lg);
+    width: 90%;
+    max-width: 900px;
+    padding: 40px;
+    position: relative;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    transform: scale(0.9) translateY(20px);
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    border: 1px solid var(--border-color);
+}
+
+.modal.show .modal-content {
+    transform: scale(1) translateY(0);
+}
+
+.close-btn {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    font-size: 2.5rem;
+    line-height: 1;
+    cursor: pointer;
+    color: var(--text-color);
+    opacity: 0.6;
+    transition: all 0.2s;
+    z-index: 10;
+}
+
+.close-btn:hover {
+    color: var(--primary-color);
+    opacity: 1;
+    transform: rotate(90deg);
+}
+
+.modal-body {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 40px;
+}
+
+.modal-poster img {
+    width: 100%;
+    border-radius: var(--radius-md);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    animation: posterFloat 6s ease-in-out infinite;
+}
+
+.modal-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.modal-info h2 {
+    font-size: 2.5rem;
+    margin-bottom: 5px;
+    color: var(--primary-color);
+    line-height: 1.1;
+}
+
+.modal-meta {
+    font-size: 1.1rem;
+    margin-bottom: 25px;
+    color: var(--accent-color);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.modal-meta::before {
+    content: '';
+    display: inline-block;
+    width: 30px;
+    height: 2px;
+    background: var(--accent-color);
+}
+
+.modal-director,
+.modal-cast {
+    margin-bottom: 12px;
+    font-size: 1.05rem;
+}
+
+.modal-director strong,
+.modal-cast strong {
+    color: var(--text-color);
+    font-weight: 600;
+}
+
+.modal-desc {
+    margin-top: 25px;
+    line-height: 1.8;
+    font-size: 1.05rem;
+    color: var(--text-color);
+    opacity: 0.9;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+}
+
+/* Scrollbar Styling - Pro Version */
+::-webkit-scrollbar {
+    width: 10px;
+    /* Slightly wider for better usability */
+}
+
+::-webkit-scrollbar-track {
+    background: var(--secondary-color);
+    /* Light matching track */
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--accent-color);
+    /* Visible pastel green */
+    border-radius: 10px;
+    border: 2px solid var(--secondary-color);
+    /* Padding effect */
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-color);
+    /* Darker on hover */
+}
+
+/* Responsive Design */
+@media (max-width: 900px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        position: static;
+        margin-bottom: 30px;
+        animation: fadeIn 0.8s ease-out;
+    }
+
+    .modal-body {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .modal-poster {
+        max-width: 250px;
+        margin: 0 auto;
+    }
+
+    .modal-info h2 {
+        text-align: center;
+        font-size: 2rem;
+    }
+
+    .modal-meta {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 600px) {
+    .movie-grid {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 15px;
+    }
+
+    .header {
+        padding: 1rem;
+    }
+
+    .logo h1 {
+        font-size: 1.5rem;
+    }
+}
+
+/* --- Footer --- */
+.footer {
+    background: var(--header-bg);
+    color: var(--header-text);
+    padding: 4rem 2rem;
+    margin-top: 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Aesthetic wave decoration (optional, using CSS radial gradient heavily) */
+.footer::before {
+    content: '';
+    position: absolute;
+    top: -20px;
+    left: 0;
+    width: 100%;
+    height: 40px;
+    background: var(--bg-color);
+    border-radius: 0 0 50% 50% / 0 0 100% 100%;
+    transform: scaleX(1.5);
+}
+
+.footer-content {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.footer p {
+    font-size: 1rem;
+    opacity: 0.9;
+    letter-spacing: 0.5px;
+}
+
+.designer-credit {
+    margin-top: 10px;
+    font-size: 1.2rem;
+    font-weight: 500;
+}
+
+.designer-name {
+    font-weight: 800;
+    color: var(--primary-color);
+    background: #fff;
+    padding: 6px 16px;
+    border-radius: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    margin-left: 8px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: inline-block;
+}
+
+.designer-name:hover {
+    transform: translateY(-5px) scale(1.1) rotate(2deg);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    cursor: grab;
+}
+
+.designer-name:active {
+    cursor: grabbing;
+}
+
+/* Dark mode specific tweak for name pill */
+body.dark-mode .designer-name {
+    color: var(--bg-color);
+    background: var(--primary-color);
+}
